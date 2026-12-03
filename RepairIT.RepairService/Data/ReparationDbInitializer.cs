@@ -29,7 +29,15 @@ public static class ReparationDbInitializer
             logger.LogInformation("Clients de départ insérés");
         }
 
-        logger.LogInformation("Base réparations prête ({Clients} clients)", context.Clients.Count());
+        if (!context.TypesReparation.Any())
+        {
+            context.TypesReparation.AddRange(TypesInitiaux());
+            context.SaveChanges();
+            logger.LogInformation("Types de réparation de départ insérés");
+        }
+
+        logger.LogInformation("Base réparations prête ({Clients} clients, {Types} types de réparation)",
+            context.Clients.Count(), context.TypesReparation.Count());
     }
 
     /// <summary>Clients de démonstration insérés lors du premier lancement.</summary>
@@ -44,4 +52,18 @@ public static class ReparationDbInitializer
             new() { Nom = "Petit", Prenom = "Camille", Telephone = "0177889900", Email = "c.petit@entreprise.fr", AdressePostale = "30 boulevard Voltaire, 92130 Issy-les-Moulineaux", DateCreation = maintenant }
         ];
     }
+
+    /// <summary>Types de réparation listés par le sujet.</summary>
+    private static IEnumerable<TypeReparation> TypesInitiaux() =>
+    [
+        new() { Libelle = "Diagnostic" },
+        new() { Libelle = "Réinstallation Windows" },
+        new() { Libelle = "Nettoyage complet" },
+        new() { Libelle = "Changement écran" },
+        new() { Libelle = "Changement SSD" },
+        new() { Libelle = "Changement RAM" },
+        new() { Libelle = "Changement batterie" },
+        new() { Libelle = "Suppression virus" },
+        new() { Libelle = "Récupération de données" }
+    ];
 }
