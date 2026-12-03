@@ -24,7 +24,7 @@ public class CatalogueContext : DbContext
             // Le type est stocké en texte pour rester lisible directement dans la base
             ordinateur.Property(o => o.Type).HasConversion<string>().HasMaxLength(20);
 
-            // Précision explicite du prix (utile dès le passage à PostgreSQL en V2)
+            // Prix stocké en numeric(10,2) dans PostgreSQL : pas d'erreur d'arrondi sur les montants
             ordinateur.Property(o => o.Prix).HasPrecision(10, 2);
         });
     }
