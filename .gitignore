@@ -480,8 +480,3 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
-
-# Bases SQLite locales : recréées et initialisées automatiquement au démarrage des services
-*.db
-*.db-shm
-*.db-wal
