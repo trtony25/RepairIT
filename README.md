@@ -1,5 +1,12 @@
 # RepairIT
 
+## Membres du groupe
+
+| Membre | Rôle dans le binôme |
+|---|---|
+| **Elias** | Étudiant A |
+| **Tony** | Étudiant B |
+
 Application de gestion d'un prestataire de **vente et de réparation d'ordinateurs**, développée en C# / .NET 10
 sous forme de micro-services (ASP.NET Core Web API) avec un front **Blazor WebAssembly**.
 
@@ -231,6 +238,9 @@ Pour un autre compte PostgreSQL, adapter `Username` / `Password` dans les `appse
 variable d'environnement, par exemple
 `ConnectionStrings__ReparationsDb="Host=localhost;Port=5432;Database=repairit_reparations;Username=moi;Password=..."`.
 
+Swagger est actif quel que soit l'environnement (y compris lancé sans le profil `http`) et la racine de chaque
+API (`http://localhost:5001/`...) redirige vers son Swagger.
+
 | Projet | URL |
 |---|---|
 | Front Blazor | http://localhost:5000 |
@@ -289,3 +299,5 @@ Répartition de la V2 :
 | `feature/clients` | B | Modèle Client, base du RepairService, API clients et export CSV, tests |
 | `feature/reparations` | A | Réparations, statuts, clôture, tests |
 | `feature/docs-v2` | B | `start.cmd`, README |
+| `fix/swagger` | A | Correction V1 : Swagger accessible dans tous les environnements |
+| `docs/membres` | B | Correction V1 : noms des membres du groupe dans le README |
