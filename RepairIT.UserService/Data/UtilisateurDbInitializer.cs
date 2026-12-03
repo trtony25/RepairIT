@@ -12,7 +12,8 @@ public static class UtilisateurDbInitializer
 {
     public static void Initialiser(UtilisateurContext context, ILogger logger)
     {
-        // Les migrations ne s'appliquent qu'à une vraie base (SQLite) ; InMemory (tests) crée simplement le modèle.
+        // Les migrations ne s'appliquent qu'à une vraie base (PostgreSQL) : Migrate() crée la base
+        // repairit_utilisateurs si elle n'existe pas. InMemory (tests) crée simplement le modèle.
         if (context.Database.IsRelational())
         {
             context.Database.Migrate();

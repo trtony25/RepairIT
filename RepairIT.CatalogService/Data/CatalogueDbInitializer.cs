@@ -11,8 +11,8 @@ public static class CatalogueDbInitializer
 {
     public static void Initialiser(CatalogueContext context, ILogger logger)
     {
-        // Les migrations ne s'appliquent qu'à une vraie base (SQLite) ;
-        // le fournisseur InMemory des tests se contente de créer le modèle.
+        // Les migrations ne s'appliquent qu'à une vraie base (PostgreSQL) : Migrate() crée la base
+        // repairit_catalogue si elle n'existe pas encore. Le fournisseur InMemory des tests se contente de créer le modèle.
         if (context.Database.IsRelational())
         {
             context.Database.Migrate();

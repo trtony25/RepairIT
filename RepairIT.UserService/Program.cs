@@ -10,9 +10,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Configuration : la section "Application" est exposée via IOptions<ApplicationOptions>
 builder.Services.Configure<ApplicationOptions>(builder.Configuration.GetSection(ApplicationOptions.Section));
 
-// EF Core + SQLite : la chaîne de connexion vient de appsettings.json (pas codée en dur)
+// EF Core + PostgreSQL (port 5432) : la chaîne de connexion vient de appsettings.json (pas codée en dur).
+// Elle peut être remplacée sans recompiler par la variable d'environnement ConnectionStrings__UtilisateursDb.
 builder.Services.AddDbContext<UtilisateurContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("UtilisateursDb")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("UtilisateursDb")));
 
 // Injection de dépendances : Scoped, comme le DbContext dont le service dépend
 builder.Services.AddScoped<IUtilisateurService, UtilisateurService>();
