@@ -18,6 +18,7 @@ builder.Services.AddDbContext<ReparationContext>(options =>
 
 // Injection de dépendances : Scoped, comme le DbContext dont les services dépendent
 builder.Services.AddScoped<IClientService, ClientService>();
+builder.Services.AddScoped<IReparationService, ReparationService>();
 
 // Les énumérations circulent en texte dans le JSON
 builder.Services.AddControllers()
