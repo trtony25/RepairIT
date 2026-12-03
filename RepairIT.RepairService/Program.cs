@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using RepairIT.RepairService.Data;
+using RepairIT.RepairService.Services;
 using RepairIT.Shared.Configuration;
 
 // Micro-service RepairService : gestion des clients et des réparations (V2).
@@ -14,6 +15,9 @@ builder.Services.Configure<ApplicationOptions>(builder.Configuration.GetSection(
 // Elle peut être remplacée par la variable d'environnement ConnectionStrings__ReparationsDb.
 builder.Services.AddDbContext<ReparationContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("ReparationsDb")));
+
+// Injection de dépendances : Scoped, comme le DbContext dont les services dépendent
+builder.Services.AddScoped<IClientService, ClientService>();
 
 // Les énumérations circulent en texte dans le JSON
 builder.Services.AddControllers()
