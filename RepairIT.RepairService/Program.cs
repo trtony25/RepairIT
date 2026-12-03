@@ -1,18 +1,39 @@
+using System.Text.Json.Serialization;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
+using RepairIT.RepairService.Data;
+using RepairIT.RepairService.Services;
 using RepairIT.Shared.Configuration;
 
-// Squelette du micro-service RepairService (réparations et clients).
-// Créé en V1 pour poser l'architecture cible ; ses fonctionnalités arrivent en V2.
+// Micro-service RepairService : gestion des clients et des réparations (V2).
 var builder = WebApplication.CreateBuilder(args);
 
 // Configuration : la section "Application" est exposée via IOptions<ApplicationOptions>
 builder.Services.Configure<ApplicationOptions>(builder.Configuration.GetSection(ApplicationOptions.Section));
 
-builder.Services.AddControllers();
+// EF Core + PostgreSQL (port 5432) : la chaîne de connexion vient de appsettings.json.
+// Elle peut être remplacée par la variable d'environnement ConnectionStrings__ReparationsDb.
+builder.Services.AddDbContext<ReparationContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("ReparationsDb")));
+
+// Injection de dépendances : Scoped, comme le DbContext dont les services dépendent
+builder.Services.AddScoped<IClientService, ClientService>();
+
+// Les énumérations circulent en texte dans le JSON
+builder.Services.AddControllers()
+    .AddJsonOptions(o => o.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+// Initialisation de la base (migrations + données de départ) avant de servir les requêtes
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<ReparationContext>();
+    ReparationDbInitializer.Initialiser(context, app.Logger);
+}
 
 // Swagger : http://localhost:5003/swagger (environnement de développement uniquement)
 if (app.Environment.IsDevelopment())
@@ -23,7 +44,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapControllers();
 
-// GET api/info : permet de vérifier que le service tourne et quelle version est déployée
+// GET api/info : nom et version du service, lus dans la configuration
 app.MapGet("/api/info", (IOptions<ApplicationOptions> options) => options.Value);
 
 app.Run();
