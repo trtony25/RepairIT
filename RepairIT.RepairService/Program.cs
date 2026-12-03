@@ -36,12 +36,14 @@ using (var scope = app.Services.CreateScope())
     ReparationDbInitializer.Initialiser(context, app.Logger);
 }
 
-// Swagger : http://localhost:5003/swagger (environnement de développement uniquement)
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Swagger : http://localhost:5003/swagger
+// Activé quel que soit l'environnement (Development, Production...) : l'API reste testable
+// même si le service est lancé sans le profil "http" (exécutable, autre profil Visual Studio...).
+app.UseSwagger();
+app.UseSwaggerUI();
+
+// La racine du service redirige vers Swagger (route masquée dans la documentation)
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 
 app.MapControllers();
 
