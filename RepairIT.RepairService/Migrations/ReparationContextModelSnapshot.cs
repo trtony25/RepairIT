@@ -63,6 +63,99 @@ namespace RepairIT.RepairService.Migrations
 
                     b.ToTable("Clients", (string)null);
                 });
+
+            modelBuilder.Entity("RepairIT.Shared.Models.Reparation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("DateCloture")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("DateDepot")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<decimal>("Montant")
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)");
+
+                    b.Property<int>("OrdinateurId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Statut")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<int>("TypeReparationId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UtilisateurId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("DateDepot");
+
+                    b.HasIndex("Statut");
+
+                    b.HasIndex("TypeReparationId");
+
+                    b.ToTable("Reparations", (string)null);
+                });
+
+            modelBuilder.Entity("RepairIT.Shared.Models.TypeReparation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Libelle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Libelle")
+                        .IsUnique();
+
+                    b.ToTable("TypesReparation", (string)null);
+                });
+
+            modelBuilder.Entity("RepairIT.Shared.Models.Reparation", b =>
+                {
+                    b.HasOne("RepairIT.Shared.Models.Client", "Client")
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("RepairIT.Shared.Models.TypeReparation", "TypeReparation")
+                        .WithMany()
+                        .HasForeignKey("TypeReparationId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Client");
+
+                    b.Navigation("TypeReparation");
+                });
 #pragma warning restore 612, 618
         }
     }
