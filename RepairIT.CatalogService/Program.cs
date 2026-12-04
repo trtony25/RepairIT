@@ -10,9 +10,10 @@ var builder = WebApplication.CreateBuilder(args);
 // Configuration : la section "Application" est exposée via IOptions<ApplicationOptions>
 builder.Services.Configure<ApplicationOptions>(builder.Configuration.GetSection(ApplicationOptions.Section));
 
-// EF Core + SQLite : la chaîne de connexion vient de appsettings.json (pas codée en dur)
+// EF Core + PostgreSQL (port 5432) : la chaîne de connexion vient de appsettings.json (pas codée en dur).
+// Elle peut être remplacée sans recompiler par la variable d'environnement ConnectionStrings__CatalogueDb.
 builder.Services.AddDbContext<CatalogueContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("CatalogueDb")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("CatalogueDb")));
 
 // Injection de dépendances : Scoped, comme le DbContext dont le service dépend
 builder.Services.AddScoped<IOrdinateurService, OrdinateurService>();
@@ -33,12 +34,14 @@ using (var scope = app.Services.CreateScope())
     CatalogueDbInitializer.Initialiser(context, app.Logger);
 }
 
-// Swagger : http://localhost:5001/swagger (environnement de développement uniquement)
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
+// Swagger : http://localhost:5001/swagger
+// Activé quel que soit l'environnement (Development, Production...) : l'API reste testable
+// même si le service est lancé sans le profil "http" (exécutable, autre profil Visual Studio...).
+app.UseSwagger();
+app.UseSwaggerUI();
+
+// La racine du service redirige vers Swagger (route masquée dans la documentation)
+app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
 
 app.MapControllers();
 
