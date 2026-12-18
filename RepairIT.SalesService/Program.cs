@@ -17,6 +17,7 @@ builder.Services.AddDbContext<VenteContext>(options =>
 
 // Injection de dépendances : Scoped, comme le DbContext dont les services dépendent
 builder.Services.AddScoped<IVenteService, VenteService>();
+builder.Services.AddScoped<IStatistiqueVenteService, StatistiqueVenteService>();
 
 builder.Services.AddControllers();
 
