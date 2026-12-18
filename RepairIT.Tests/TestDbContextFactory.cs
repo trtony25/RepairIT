@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using RepairIT.CatalogService.Data;
 using RepairIT.RepairService.Data;
+using RepairIT.SalesService.Data;
 using RepairIT.UserService.Data;
 
 namespace RepairIT.Tests;
@@ -24,5 +25,10 @@ internal static class TestDbContextFactory
     public static ReparationContext CreerReparations() =>
         new(new DbContextOptionsBuilder<ReparationContext>()
             .UseInMemoryDatabase($"reparations-{Guid.NewGuid()}")
+            .Options);
+
+    public static VenteContext CreerVentes() =>
+        new(new DbContextOptionsBuilder<VenteContext>()
+            .UseInMemoryDatabase($"ventes-{Guid.NewGuid()}")
             .Options);
 }
