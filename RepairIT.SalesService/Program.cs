@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using RepairIT.SalesService.Data;
+using RepairIT.SalesService.Services;
 using RepairIT.Shared.Configuration;
 
 // Micro-service SalesService : enregistrement des ventes, historique et statistiques (V3).
@@ -13,6 +14,9 @@ builder.Services.Configure<ApplicationOptions>(builder.Configuration.GetSection(
 // Elle peut être remplacée par la variable d'environnement ConnectionStrings__VentesDb.
 builder.Services.AddDbContext<VenteContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("VentesDb")));
+
+// Injection de dépendances : Scoped, comme le DbContext dont les services dépendent
+builder.Services.AddScoped<IVenteService, VenteService>();
 
 builder.Services.AddControllers();
 
