@@ -1,3 +1,9 @@
 @page "/tableau-de-bord"
+@inject IConfiguration Configuration
 
-<PageAVenir Titre="Tableau de bord" Version="V4" Description="Chiffre d'affaires, top ventes et statistiques." />
+@* Les données du tableau de bord sont calculées par le SalesService depuis la V3 ; l'écran arrive en V4 *@
+<PageAVenir Titre="Tableau de bord" Version="V4" Description="Chiffre d'affaires, top ventes et statistiques.">
+    <p>Les chiffres sont déjà disponibles côté API :
+        <a class="ri-link" href="@($"{Configuration["Services:Ventes"]}/swagger")" target="_blank">consulter le tableau de bord via Swagger</a>.
+    </p>
+</PageAVenir>

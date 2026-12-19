@@ -1,3 +1,9 @@
 @page "/ventes"
+@inject IConfiguration Configuration
 
-<PageAVenir Titre="Ventes" Version="V3" Description="Enregistrement des ventes et historique." />
+@* La gestion des ventes existe côté API depuis la V3 ; son écran arrive avec l'intégration du front (V4) *@
+<PageAVenir Titre="Ventes" Version="V4" Description="Enregistrement des ventes et historique.">
+    <p>L'API des ventes est déjà opérationnelle :
+        <a class="ri-link" href="@($"{Configuration["Services:Ventes"]}/swagger")" target="_blank">enregistrer et consulter les ventes via Swagger</a>.
+    </p>
+</PageAVenir>
