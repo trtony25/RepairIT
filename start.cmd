@@ -5,9 +5,10 @@ REM  Chaque service s'ouvre dans sa propre fenetre de console.
 REM ==========================================================================
 cd /d "%~dp0"
 
-REM V2 : les micro-services utilisent PostgreSQL. Un serveur PostgreSQL doit deja
-REM ecouter sur localhost:5432 (utilisateur postgres / mot de passe postgres,
-REM voir les appsettings.json). Les bases sont creees au demarrage des services.
+REM Depuis la V2, les micro-services utilisent PostgreSQL. Un serveur PostgreSQL doit
+REM deja ecouter sur localhost:5432 (utilisateur postgres / mot de passe postgres,
+REM voir les appsettings.json). Les bases sont creees au demarrage des services
+REM (V3 : la base repairit_ventes du SalesService s'ajoute aux trois autres).
 echo Prerequis : PostgreSQL demarre sur localhost:5432.
 
 REM Une seule compilation de toute la solution avant le lancement :
@@ -32,6 +33,6 @@ echo Front Blazor        : http://localhost:5000
 echo Catalogue (Swagger) : http://localhost:5001/swagger
 echo Utilisateurs        : http://localhost:5002/swagger
 echo Clients/Reparations : http://localhost:5003/swagger
-echo Ventes              : http://localhost:5004/swagger
+echo Ventes et stats     : http://localhost:5004/swagger
 echo Authentification    : http://localhost:5005/swagger
-echo PostgreSQL          : localhost:5432 (bases repairit_catalogue, repairit_utilisateurs, repairit_reparations)
+echo PostgreSQL          : localhost:5432 (bases repairit_catalogue, repairit_utilisateurs, repairit_reparations, repairit_ventes)

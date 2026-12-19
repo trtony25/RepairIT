@@ -19,7 +19,7 @@
             <p>@module.Description</p>
             @if (module.CleService is not null)
             {
-                @* Les APIs de la V1 se testent via Swagger en attendant leur intégration au front (V4) *@
+                @* Les APIs déjà livrées se testent via Swagger en attendant leur intégration au front (V4) *@
                 <a class="ri-link" href="@($"{Configuration[$"Services:{module.CleService}"]}/swagger")" target="_blank">Ouvrir l'API (Swagger)</a>
             }
         </article>
@@ -34,8 +34,8 @@
     [
         new("Catalogue", "Ajout, consultation, modification et suppression des ordinateurs.", "V1", true, "Catalogue"),
         new("Utilisateurs", "Création et consultation des comptes gestionnaires et administrateurs.", "V1", true, "Utilisateurs"),
-        new("Clients & réparations", "Suivi des clients et des interventions techniques.", "V2", false),
-        new("Ventes", "Enregistrement des ventes, chiffre d'affaires et top produits.", "V3", false),
+        new("Clients & réparations", "Suivi des clients et des interventions techniques.", "V2", true, "Reparations"),
+        new("Ventes", "Enregistrement des ventes, chiffre d'affaires et top produits.", "V3", true, "Ventes"),
         new("Tableau de bord", "Indicateurs de l'activité et navigation complète.", "V4", false),
         new("Sécurité", "Authentification déléguée à Keycloak et rôles.", "V5", false)
     ];
